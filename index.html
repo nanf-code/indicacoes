@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repositório de indicações</title>
+<meta name="description" content="Indicações de cultura chinesa feitas pela turma do Bacharelado em Tradução para Língua Chinesa da UNEB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#fdfafa,#140d0e);
+  --surface:light-dark(#ffffff,#1f1517);
+  --ink:light-dark(#1d1517,#f5eeee);
+  --muted:light-dark(#5f5355,#c2b5b7);
+  --line:light-dark(#e6dcdc,#3a2c2f);
+  --cinnabar:#b3141e;
+  --cinnabar-dark:#8f0f18;
+  --gold:#f2b705;
+  --tint:light-dark(#fbeaeb,#2e171a);
+  --tint-ink:light-dark(#8f0f18,#ffb3ba);
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+:lang(zh){font-family:var(--serif);font-weight:600}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w{max-width:1200px;margin:0 auto;padding-inline:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--gold);color:#1d1517;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* Cabeçalho: o selo é o único elemento ousado da página */
+header{background:var(--cinnabar);color:#fff;padding:36px 0 28px}
+header :focus-visible{outline-color:#fff}
+.mast{display:flex;gap:22px;align-items:center}
+.seal{flex:none;width:92px;height:92px;display:grid;place-items:center;background:#fff;color:var(--cinnabar);border-radius:10px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--cinnabar);font:700 58px/1 var(--serif)}
+header h1{font:700 clamp(34px,6.5vw,56px)/1.05 var(--serif);letter-spacing:-.01em}
+.lede{margin-top:8px;max-width:52ch;font-size:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:26px}
+.search{flex:1 1 280px;display:grid;gap:6px;font-weight:600;font-size:15px}
+.search input{width:100%;height:52px;border-radius:10px;border:2px solid transparent;padding:0 16px;background:#fff;color:#1d1517;font-size:17px}
+.search input::placeholder{color:#6b5f61}
+.sug{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:10px;background:var(--gold);color:#1d1517;font-weight:700;text-decoration:none;white-space:nowrap}
+.sug:hover{background:#ffc928}
+@media (max-width:560px){.mast{gap:16px;align-items:flex-start}.seal{width:68px;height:68px;font-size:42px}.sug{flex:1 1 100%}}
+
+/* Formatos: única barra fixa */
+nav.formats{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:1200px;margin:0 auto;scrollbar-width:thin}
+.tabs button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;white-space:nowrap}
+.tabs button:hover{border-color:var(--muted)}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.n{font-weight:400;margin-left:6px;opacity:.75}
+
+main{padding-block:20px 56px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tagrow p{font-size:15px;color:var(--muted);margin-right:4px}
+.tag{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--tint);color:var(--tint-ink);font-size:15px;font-weight:600}
+.tag[aria-pressed=true]{background:var(--cinnabar);color:#fff}
+.tag.alert{background:transparent;box-shadow:inset 0 0 0 2px var(--tint-ink)}
+#status{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-height:44px;font-size:15px;color:var(--muted)}
+.linkbtn{border:0;background:none;padding:10px 4px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+section+section{margin-top:44px}
+.sec{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:18px;border-bottom:2px solid var(--ink)}
+.sec h2{font:700 clamp(28px,4vw,36px)/1.1 var(--serif)}
+.sec span{color:var(--muted);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:20px;line-height:1.3;font-weight:700}
+.by{color:var(--muted);font-size:16px}
+.note{font-size:16px;line-height:1.55}
+.where{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted)}
+.where b{font-weight:600;color:var(--ink)}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ctags .tag{min-height:32px;padding:0 12px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.actions a,.actions button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none}
+.open{background:var(--cinnabar);color:#fff}
+.open:hover{background:var(--cinnabar-dark)}
+.copy{border:2px solid var(--line);background:none;color:var(--ink)}
+.copy:hover{border-color:var(--muted)}
+
+.empty{padding:48px 0;text-align:center;font-size:18px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:15px}
+footer p{max-width:68ch}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:10px;font-weight:600;z-index:40;max-width:90vw}
+</style>
+</head>
+<body>
+<a class="skip" href="#lista">Pular para as indicações</a>
+
+<header><div class="w">
+  <div class="mast">
+    <div class="seal" aria-hidden="true">荐</div>
+    <div>
+      <h1>Repositório de indicações</h1>
+      <p class="lede">Indicações de cultura chinesa feitas pela turma do Bacharelado em Tradução para Língua Chinesa da UNEB. Mande a sua!</p>
+    </div>
+  </div>
+  <div class="bar" role="search">
+    <label class="search">Buscar
+      <input id="q" type="search" placeholder="Título, artista, tag…" autocomplete="off">
+    </label>
+    <a class="sug" href="https://sulky-polo-371.notion.site/43bc14c1172d810a9ad4f05edca104ac?pvs=105" target="_blank" rel="noopener">+ Mandar sugestão<span class="vh"> (abre o formulário em nova aba)</span></a>
+  </div>
+</div></header>
+
+<nav class="formats" aria-label="Formatos"><div class="tabs" id="tabs"></div></nav>
+
+<main class="w" id="lista" tabindex="-1">
+  <div class="tagrow" id="tags" hidden></div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="list"></div>
+</main>
+
+<footer><div class="w">
+  <p>Sugestões novas passam por curadoria antes de aparecer aqui. “Anexo” marca o que veio das imagens e vídeos mandados no grupo; nomes e links estão como foram enviados na conversa.</p>
+</div></footer>
+
+<script>
+const CATS=["Música","Audiovisual","Leitura","Jogos","Sites e plataformas","Perfis","Estudos"];
+const ALERT=new Set(["não autorizado","pago"]);
+const ITEMS=[{"titulo": "Amor Entre Fada e Demônio", "categoria": "Audiovisual", "link": "https://youtu.be/iICd46NemRg?si=1eYl0c3LlMCoozMk", "onde": "YouTube · Netflix · Viki · iQiyi", "nota": "“O melhor C-drama já criado.” No YouTube tem legenda em português (sem localização); a música de abertura não é a original por questões de copyright.", "tags": ["drama", "legenda PT"], "fonte": "conversa", "ordem": 1}, {"titulo": "“O segundo melhor C-drama que já assisti”", "categoria": "Audiovisual", "link": "https://youtu.be/pIZmAa1vPkI?is=KmM7AqT_vKRpUO-N", "onde": "YouTube", "nota": "Recomendado FORTEMENTE: “A pessoa sente de tudo” — raiva, felicidade, tristeza, alegria. O nome não foi dito na conversa.", "tags": ["drama"], "fonte": "conversa", "ordem": 2}, {"titulo": "Playlist sobre a cultura imperial da Cidade Proibida", "categoria": "Audiovisual", "link": "https://youtube.com/playlist?list=PLQoTljIAKhQ4&si=DJAVL3ekXntkDhO6", "onde": "YouTube", "nota": "Com legendas em inglês. Imersão na cultura imperial.", "tags": ["playlist", "legenda inglês", "imersão na cultura"], "fonte": "conversa", "ordem": 4}, {"titulo": "Falling Into Your Smile", "categoria": "Audiovisual", "nota": "China, 2021. Uma jogadora amadora entra numa equipe masculina de e-sports. Aparece no print da TV.", "tags": ["drama"], "fonte": "anexo", "ordem": 3}, {"titulo": "Language.Library", "categoria": ["Sites e plataformas", "Estudos"], "link": "https://linktr.ee/Linguistic.Library?utm_source=linktree_profile_share&ltsid=e47b8947-6aaa-4c5d-82aa-ba4f46545756", "onde": "Linktree", "tags": ["site", "estudo de língua"], "fonte": "conversa", "ordem": 7}, {"titulo": "Lenda da Fênix", "categoria": "Jogos", "onde": "Google Play", "tags": ["app"], "fonte": "anexo", "ordem": 1}, {"titulo": "A estratégia do imperador", "categoria": "Leitura", "link": "https://a.co/d/0eHxEfV4", "onde": "Amazon", "tags": ["livro"], "fonte": "conversa", "ordem": 1}, {"titulo": "Benção do oficial celestial", "categoria": "Leitura", "link": "https://a.co/d/0eHxEfV4", "onde": "Amazon", "nota": "Na conversa veio com o mesmo link de “A estratégia do imperador”.", "tags": ["livro"], "fonte": "conversa", "ordem": 2}, {"titulo": "O sistema de autopreservação do vilão desprezível", "categoria": "Leitura", "link": "https://a.co/d/04qYxWXW", "onde": "Amazon", "tags": ["livro"], "fonte": "conversa", "ordem": 3}, {"titulo": "O fundador da cultivação demoníaca", "categoria": "Leitura", "link": "https://a.co/d/05Sv4pYt", "onde": "Amazon", "tags": ["livro"], "fonte": "conversa", "ordem": 4}, {"titulo": "Nasce um herói", "categoria": "Leitura", "link": "https://a.co/d/078FVQuo", "onde": "Amazon", "nota": "Considerado o “Senhor dos Anéis chinês”.", "tags": ["livro"], "fonte": "conversa", "ordem": 5}, {"titulo": "Viúva de ferro", "categoria": "Leitura", "link": "https://a.co/d/04A9jnds", "onde": "Amazon", "nota": "A protagonista passou pelo “pé de lótus”. Indicado para imersão na cultura.", "tags": ["livro", "imersão na cultura"], "fonte": "conversa", "ordem": 6}, {"titulo": "Babel e a Necessidade de Violência", "categoria": "Leitura", "criador": "R. F. Kuang", "nota": "“Tem tudo a ver com o curso. É muito bom mesmo.”", "tags": ["livro"], "fonte": "conversa", "ordem": 7}, {"titulo": "MDZS", "categoria": "Leitura", "nota": "“Meu queridinho do coração.”", "tags": ["novel"], "fonte": "conversa", "ordem": 8}, {"titulo": "Little Mushroom", "categoria": "Leitura", "nota": "Favorita até agora. Para quem gosta de ficção científica e romance de forced proximity.", "tags": ["novel", "ficção científica"], "fonte": "conversa", "ordem": 9}, {"titulo": "Tian Guan Ci Fu", "categoria": "Leitura", "criador": "MXTX", "nota": "“Da MXTX, meu favorito.”", "tags": ["novel"], "fonte": "conversa", "ordem": 10}, {"titulo": "@haoranchen_", "categoria": ["Música", "Perfis"], "link": "https://www.instagram.com/haoranchen_?gwpx=MW9pMzRoZzZ4OXkwbg==", "onde": "Instagram", "nota": "Esse cara dá muita indicação de música asiática.", "tags": ["perfil"], "fonte": "conversa", "ordem": 4}, {"titulo": "摩天動物園", "categoria": "Música", "criador": "G.E.M.", "link": "https://open.spotify.com/track/4BS6PFxtLxMwJB855VGDO7?si=jUv1KhOjQSOykGeZrowuAw&utm_source=copy-link", "onde": "Spotify", "tags": ["faixa"], "fonte": "conversa", "ordem": 8}, {"titulo": "是你", "categoria": "Música", "criador": "TFBOYS", "link": "https://open.spotify.com/track/1k54wi1uVcl3lCjESVXwHC?si=F2AyaJkWTpmZZ7NrN2bSmw&utm_source=copy-link&sci=spotify%3Acard-config%3A2bct5IhhyFPnswcZ5chtmz", "onde": "Spotify", "nota": "“Minha favorita deles é essa.”", "tags": ["faixa"], "fonte": "conversa", "ordem": 9}, {"titulo": "TFBOYS e WayV", "categoria": "Música", "nota": "“De música chinesa eu escuto só TFBOYS e WayV.”", "tags": ["artista"], "fonte": "conversa", "ordem": 6}, {"titulo": "Álbum no YouTube Music", "categoria": "Música", "link": "https://music.youtube.com/playlist?list=OLAK5uy_naUeizY9EcoJhJT6MECU-iTYxIHYZGcrg&si=xmXHiKD-cW5ydheo&drli=1", "onde": "YouTube Music", "nota": "“Ai amo ela, Magician também é muito boa.”", "tags": ["álbum"], "fonte": "conversa", "ordem": 10}, {"titulo": "Jolin Tsai", "categoria": "Música", "nota": "Pra quem gosta de música atual de diva pop.", "tags": ["artista", "diva pop"], "fonte": "conversa", "ordem": 5}, {"titulo": "Mandopop", "categoria": "Música", "onde": "Spotify", "nota": "Pesquisar “mandopop” no Spotify: aparecem muitos artistas de Taiwan.", "tags": ["dica de busca"], "fonte": "conversa", "ordem": 7}, {"titulo": "訣愛 (abertura do drama 蒼蘭訣)", "categoria": "Música", "criador": "Faye 詹雯婷", "onde": "Spotify", "nota": "Primeira música da playlist C-songs.", "tags": ["faixa", "trilha sonora"], "fonte": "anexo", "ordem": 11}, {"titulo": "Cat and Mouse", "categoria": "Música", "criador": "BY2", "onde": "Spotify", "nota": "Na playlist C-songs.", "tags": ["faixa"], "fonte": "anexo", "ordem": 12}, {"titulo": "紅衣女孩", "categoria": "Música", "criador": "JOLIN", "onde": "Spotify", "nota": "Na playlist C-songs.", "tags": ["faixa"], "fonte": "anexo", "ordem": 13}, {"titulo": "U Um U Um (Chinese Ver.)", "categoria": "Música", "criador": "Hyomin", "onde": "Spotify", "nota": "Na playlist C-songs.", "tags": ["faixa"], "fonte": "anexo", "ordem": 14}, {"titulo": "只有你知道", "categoria": "Música", "criador": "火箭少女101 孟美岐", "nota": "Clipe mandado em vídeo no grupo.", "tags": ["clipe"], "fonte": "anexo", "ordem": 15}, {"titulo": "爱囚", "categoria": "Música", "criador": "SNH48", "nota": "Clipe mandado em vídeo no grupo.", "tags": ["clipe"], "fonte": "anexo", "ordem": 16}, {"titulo": "Clipe de grupo feminino com ópera chinesa", "categoria": "Música", "nota": "Vídeo mandado no grupo; o nome da música não aparece. Trecho da letra: 古曲道 十里紅妆 為誰笑.", "tags": ["clipe"], "fonte": "anexo", "ordem": 17}, {"titulo": "UniTV", "categoria": "Sites e plataformas", "onde": "App de IPTV", "nota": "Citado como “o melhor aplicativo pirata de IPTV da atualidade”. Depois da operação que derrubou os IPTV com servidores na Argentina, sobraram poucas opções. Aparece nos prints.", "tags": ["app", "para assistir", "não autorizado"], "fonte": "conversa", "ordem": 8}, {"titulo": "animefire", "categoria": "Sites e plataformas", "onde": "Site", "nota": "Para animes chineses (donghua), usado há muitos anos. Cheio de anúncios, mas dá pra ir fechando as guias. Quem indicou tem alguns donghua no “Ver depois” do perfil público.", "tags": ["site", "para assistir", "donghua", "não autorizado"], "fonte": "conversa", "ordem": 9}, {"titulo": "Vídeo no YouTube", "categoria": "Audiovisual", "link": "https://youtu.be/F3oRObMMNx8?is=j0MGn5PCdMSlNcOg", "onde": "YouTube", "nota": "Primeiro link da conversa, mandado sem descrição.", "tags": ["vídeo"], "fonte": "conversa", "ordem": 9}, {"titulo": "C-songs", "categoria": "Música", "criador": "Franciele Hwang", "link": "https://open.spotify.com/playlist/3uAr2mAm8IIicWRSjQ6pFK?si=4OlJLdYrR2-eqeMJLJA32w&utm_source=whatsapp&pi=yVZCqwBvSFK_u&sci=spotify%3Acard-config%3A6qZfrM4dhonwcCBlAcKdcV", "onde": "Spotify", "nota": "Só vozes femininas, sempre atualizada, mais de 12 horas.", "tags": ["playlist", "vozes femininas"], "fonte": "conversa", "ordem": 1}, {"titulo": "Csongs", "categoria": "Música", "link": "https://open.spotify.com/playlist/7btpz4Ab9oVYPBeA6NU0wE?si=Iv0ItB9KTc2C6DeeP9oj3Q&utm_source=copy-link&sci=spotify%3Acard-config%3A0fpEBHN5iGll12igEsiAYa", "onde": "Spotify", "nota": "Playlist principal, mais de 7h. Muita trilha sonora de série e R&B.", "tags": ["playlist", "trilha sonora", "R&B"], "fonte": "conversa", "ordem": 2}, {"titulo": "电视剧的中文音乐", "categoria": "Música", "link": "https://open.spotify.com/playlist/5skXgTGhHRZXhGB7JlFywu?si=e8ZLH_JgSsSV0bGMjB-OJw&utm_source=copy-link", "onde": "Spotify", "nota": "Só trilhas sonoras.", "tags": ["playlist", "trilha sonora"], "fonte": "conversa", "ordem": 3}, {"titulo": "Novel Updates", "categoria": "Sites e plataformas", "nota": "Pesquisar por gênero para achar algo do seu gosto. “É como se fosse o drama list” e leva direto pro site onde as traduções estão.", "tags": ["site", "para ler"], "fonte": "conversa", "ordem": 4}, {"titulo": "Doceru", "categoria": "Sites e plataformas", "nota": "Era muito bom para baixar livros; hoje em dia é pago.", "tags": ["site", "para ler", "pago"], "fonte": "conversa", "ordem": 5}, {"titulo": "Scribd", "categoria": "Sites e plataformas", "tags": ["site", "para ler"], "fonte": "conversa", "ordem": 6}, {"titulo": "Kukan Drama Português", "categoria": "Audiovisual", "link": "https://youtube.com/@kukandramaportugues?si=BkPu9ZhTbn11zMYw", "onde": "YouTube", "nota": "C-dramas com legendas em português, de graça.", "tags": ["canal", "legenda PT", "grátis"], "fonte": "conversa", "ordem": 5}, {"titulo": "Bilibili", "categoria": "Sites e plataformas", "nota": "“Acho que tem uns.”", "tags": ["plataforma", "para assistir"], "fonte": "conversa", "ordem": 1}, {"titulo": "WeTV", "categoria": "Sites e plataformas", "nota": "App citado na conversa.", "tags": ["plataforma", "para assistir"], "fonte": "conversa", "ordem": 2}, {"titulo": "Crunchyroll", "categoria": "Sites e plataformas", "nota": "“Não tem muitos.”", "tags": ["plataforma", "para assistir"], "fonte": "conversa", "ordem": 3}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Marca trechos em chinês com lang="zh" para leitores de tela pronunciarem certo
+const zh=s=>esc(s).replace(/[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f]+(?:[\s\d]*[\u3400-\u9fff\uf900-\ufaff]+)*/g,m=>`<span lang="zh">${m}</span>`);
+const okUrl=u=>/^https:\/\//i.test(u||"");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cat="Todas",tag="";
+
+const inCat=d=>cat==="Todas"||d.cats.includes(cat);
+const count=c=>c==="Todas"?ITEMS.length:ITEMS.filter(d=>d.cats.includes(c)).length;
+
+function renderTabs(){
+  $("tabs").innerHTML=["Todas",...CATS].filter(c=>count(c)).map(c=>
+    `<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<span class="n">${count(c)}</span></button>`).join("");
+}
+function renderTags(){
+  if(cat==="Todas"){$("tags").hidden=true;return}
+  const cnt={};ITEMS.filter(inCat).forEach(d=>(d.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const ks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,"pt"));
+  if(tag&&!cnt[tag])tag="";
+  $("tags").hidden=!ks.length;
+  $("tags").innerHTML=`<p id="tagl">Filtrar ${esc(cat)} por tag:</p>`+ks.map(t=>
+    `<button type="button" class="tag${ALERT.has(t)?" alert":""}" data-t="${esc(t)}" aria-pressed="${t===tag}">${esc(t)}<span class="n">${cnt[t]}</span></button>`).join("");
+}
+function card(d,c){
+  const where=[d.onde?`<span>Onde: <b>${zh(d.onde)}</b></span>`:"",d.fonte==="anexo"?"<span>Veio de um anexo</span>":""].join("");
+  const link=okUrl(d.link);
+  return `<article class="card">
+    <h3>${zh(d.titulo)}</h3>
+    ${d.criador?`<p class="by">${zh(d.criador)}</p>`:""}
+    ${d.nota?`<p class="note">${zh(d.nota)}</p>`:""}
+    ${where?`<p class="where">${where}</p>`:""}
+    ${(d.tags||[]).length?`<div class="ctags">${d.tags.map(t=>`<button type="button" class="tag${ALERT.has(t)?" alert":""}" data-tag="${esc(t)}" data-cat="${esc(c)}"><span class="vh">Ver tudo com a tag </span>${esc(t)}</button>`).join("")}</div>`:""}
+    ${link?`<div class="actions"><a class="open" href="${esc(d.link)}" target="_blank" rel="noopener">Abrir<span class="vh"> ${esc(d.titulo)} em nova aba</span></a><button type="button" class="copy" data-copy="${ITEMS.indexOf(d)}">Copiar link<span class="vh"> de ${esc(d.titulo)}</span></button></div>`:""}
+  </article>`;
+}
+function render(){
+  renderTabs();renderTags();
+  const q=$("q").value.trim().toLowerCase();
+  const vis=ITEMS.filter(d=>inCat(d)&&(!tag||(d.tags||[]).includes(tag))&&(!q||[d.titulo,d.criador,d.nota,d.onde,...(d.tags||[])].join(" ").toLowerCase().includes(q)));
+  const on=cat!=="Todas"||tag||q;
+  $("status").innerHTML=on?`<span>Mostrando ${vis.length} de ${ITEMS.length}${tag?`, tag “${esc(tag)}”`:""}${q?`, busca “${esc(q)}”`:""}.</span><button type="button" class="linkbtn" data-clear>Limpar filtros</button>`:`<span>${ITEMS.length} indicações em ${CATS.filter(count).length} formatos.</span>`;
+  if(!vis.length){$("list").innerHTML=`<p class="empty">Nenhuma indicação com esses filtros. <button type="button" class="linkbtn" data-clear>Limpar filtros</button></p>`;return}
+  $("list").innerHTML=CATS.map(c=>{
+    const g=vis.filter(d=>d.cats.includes(c));
+    return g.length?`<section aria-labelledby="h-${CATS.indexOf(c)}"><div class="sec"><h2 id="h-${CATS.indexOf(c)}">${esc(c)}</h2><span>${g.length} ${g.length===1?"item":"itens"}</span></div><div class="grid">${g.map(d=>card(d,c)).join("")}</div></section>`:"";
+  }).join("");
+}
+function toTop(){const y=$("lista").getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
+function toast(t){let e=$("toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");document.body.append(e)}e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,4000)}
+
+ITEMS.forEach(d=>d.cats=Array.isArray(d.categoria)?d.categoria:[d.categoria]);
+ITEMS.sort((a,b)=>(a.ordem??999)-(b.ordem??999));
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;tag="";render();toTop()});
+$("tags").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tag=tag===b.dataset.t?"":b.dataset.t;render()});
+$("q").addEventListener("input",render);
+document.addEventListener("click",async e=>{
+  if(e.target.closest("[data-clear]")){cat="Todas";tag="";$("q").value="";render();$("q").focus();return}
+  const t=e.target.closest("[data-tag]");
+  if(t){cat=t.dataset.cat;tag=t.dataset.tag;render();toTop();$("status").focus?.();return}
+  const c=e.target.closest("[data-copy]");
+  if(c){try{await navigator.clipboard.writeText(ITEMS[+c.dataset.copy].link);toast("Link copiado.")}catch{toast("Não deu para copiar. Toque em Abrir e copie da barra do navegador.")}}
+});
+render();
+</script>
+</body>
+</html>
